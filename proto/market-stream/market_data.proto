@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package nullptrdevs.market-stream;
+
+enum QuoteType {
+    TRADE_BUY = 0;  // Aggressive buy (m=false)
+    TRADE_SELL = 1; // Aggressive sell (m=true)
+    BID = 2;
+    ASK = 3;
+}
+
+message Quote {
+    string symbol = 1;
+    double price = 2;
+    double volume = 3;
+    QuoteType type = 4;
+    uint64 event_time_ns = 5;
+    uint64 trade_time_ns = 6;
+    uint64 server_received_ns = 7;
+}
+
+message SubscribeRequest {
+    string symbol = 1;
+}
+
+message QuoteBatch {
+    repeated Quote quotes = 1;
+}
+
+service MarketFeed {
+    rpc Subscribe(SubscribeRequest) returns (stream QuoteBatch);
+}
