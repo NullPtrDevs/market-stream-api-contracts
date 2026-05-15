@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package nullptrdevs.market-stream;
+package nullptrdevs.market_stream;
 
 enum QuoteType {
     TRADE_BUY = 0;  // Aggressive buy (m=false)
